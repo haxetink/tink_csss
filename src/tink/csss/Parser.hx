@@ -219,7 +219,7 @@ class Parser<Position, Error> extends tink.parse.ParserBase<Position, Error> {
   }
 
   function unknownPseudo(name:StringSlice):Pseudo
-    return reject(name);
+    return reject(name, 'unexpected $name');// tink_parse's reject(s) without a reason recurses forever
 
   static var FANCY = [
     'has' => Has,
